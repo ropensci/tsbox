@@ -135,6 +135,9 @@ lf_time <- function(time, to) {
     # time <- min(as.Date(time)) - 7
 
     first_days <- NULL
+    # calendar days in the session time zone, as for month, quarter and year
+    # below (as.Date() on POSIXct would otherwise use UTC)
+    if (inherits(time, "POSIXct")) time <- as.Date(format(time, "%Y-%m-%d"))
     rng <- range(as.Date(time), na.rm = TRUE)
     all_days <- data.table(time = seq(rng[1] - 7, rng[2], by = "day"))
     all_days[data.table::wday(time) == 1L, first_days := time]
