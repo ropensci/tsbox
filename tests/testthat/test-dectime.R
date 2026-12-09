@@ -19,3 +19,34 @@ test_that("dectime <-> POSIXct round trip is exact in any time zone (#228)", {
     }
   }
 })
+
+
+test_that("Date input keeps its instant through ts_ts() / ts_df() (#228)", {
+  old_tz <- Sys.getenv("TZ", unset = NA)
+  on.exit(if (is.na(old_tz)) Sys.unsetenv("TZ") else Sys.setenv(TZ = old_tz))
+
+  for (tz in c("UTC", "Europe/Zurich", "Pacific/Auckland", "America/New_York")) {
+    Sys.setenv(TZ = tz)
+    x <- data.frame(
+      time = seq(as.Date("2005-01-03"), by = "1 week", length.out = 30),
+      value = 1:30
+    )
+    z <- ts_df(ts_ts(x))
+    expect_equal(
+      as.numeric(z$time[1]),
+      as.numeric(as.POSIXct(x$time[1])),
+      tolerance = 0,
+      info = tz
+    )
+    # also as UTC POSIXct
+    x$time <- as.POSIXct(x$time)
+    for (i in c(1, 7)) {
+      expect_equal(
+        as.numeric(dectime_to_POSIXct(POSIXct_to_dectime(x$time[i]))),
+        as.numeric(x$time[i]),
+        tolerance = 0,
+        info = paste(tz, i)
+      )
+    }
+  }
+})

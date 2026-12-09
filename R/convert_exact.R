@@ -59,10 +59,12 @@ dectime_to_POSIXct <- function(x) {
 #' POSIXct_to_dectime(Sys.time())
 #' @noRd
 POSIXct_to_dectime <- function(x) {
-  tz <- attributes(x)$tzone
-  if (is.null(tz)) tz <- ""
+  # use the session time zone, as dectime_to_POSIXct() does. Otherwise the
+  # round trip shifts the instant if x carries a different time zone (e.g.
+  # UTC for data that started as Date, #228)
+  tz <- ""
   stopifnot(length(x) == 1L)
-  year <- as.POSIXlt(x)$year + 1900L
+  year <- as.POSIXlt(x, tz = tz)$year + 1900L
   intra <- (as.numeric(x) -
     seconds_at_start_of_year(year, tz)) /
     seconds_in_year(year, tz)

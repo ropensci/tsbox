@@ -7,6 +7,9 @@
   minutes near the turn of the year (e.g. in Pacific/Auckland). This made
   tests fail on CRAN's macOS machines. Partially reverts a change from 0.4.2
   (#228).
+- Decimal time is now computed in the session time zone in both directions,
+  so data that starts as `Date` (UTC) keeps its instant through `ts_ts()` and
+  back (#228).
 
 
 # tsbox 0.4.2
