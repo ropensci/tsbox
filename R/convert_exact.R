@@ -26,10 +26,11 @@ seconds_in_year <- function(year, tz) {
 #' @srrstats {G2.4c} *explicit conversion to character via `as.character()` (and not `paste` or `paste0`)*
 #' @noRd
 seconds_at_start_of_year <- function(year, tz) {
-  diff(c(
-    as.numeric(as.POSIXct("1970-01-01", tz = tz)),
-    as.numeric(as.POSIXct(paste0(as.character(year), "-01-01"), tz = tz))
-  ))
+  # seconds since the epoch (UTC) of the local start of the year. Must not be
+  # measured relative to local 1970-01-01, or the round trip
+  # dectime <-> POSIXct breaks near the turn of the year in non-UTC time zones
+  # (e.g. off by 118 seconds in Pacific/Auckland)
+  as.numeric(as.POSIXct(paste0(as.character(year), "-01-01"), tz = tz))
 }
 
 

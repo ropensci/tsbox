@@ -1,3 +1,14 @@
+# tsbox 0.4.3
+
+## Bug fixes
+
+- Fix conversion of high frequency series in time zones far from UTC: the
+  round trip between decimal time and POSIXct could be off by up to two
+  minutes near the turn of the year (e.g. in Pacific/Auckland). This made
+  tests fail on CRAN's macOS machines. Partially reverts a change from 0.4.2
+  (#228).
+
+
 # tsbox 0.4.2
 
 ## Bug fixes
