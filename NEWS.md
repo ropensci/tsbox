@@ -10,6 +10,9 @@
 - Decimal time is now computed in the session time zone in both directions,
   so data that starts as `Date` (UTC) keeps its instant through `ts_ts()` and
   back (#228).
+- `ts_frequency(to = "week")`: assign days to weeks in the session time zone,
+  as for months, quarters and years, so results no longer depend on the time
+  zone's offset from UTC.
 
 
 # tsbox 0.4.2

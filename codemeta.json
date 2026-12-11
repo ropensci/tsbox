@@ -4,17 +4,17 @@
   "identifier": "tsbox",
   "description": "Time series toolkit with identical behavior for all time series classes: 'ts','xts', 'data.frame', 'data.table', 'tibble', 'zoo', 'timeSeries', 'tsibble', 'tis' or 'irts'. Also converts reliably between these classes.",
   "name": "tsbox: Class-Agnostic Time Series",
-  "relatedLink": "https://docs.ropensci.org/tsbox",
+  "relatedLink": "https://docs.ropensci.org/tsbox/",
   "codeRepository": "https://github.com/ropensci/tsbox",
   "issueTracker": "https://github.com/ropensci/tsbox/issues",
   "license": "https://spdx.org/licenses/GPL-3.0",
-  "version": "0.3.1.9005",
+  "version": "0.4.3",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
     "url": "https://r-project.org"
   },
-  "runtimePlatform": "R version 4.2.1 (2022-06-23)",
+  "runtimePlatform": "R version 4.5.3 (2026-03-11)",
   "provider": {
     "@id": "https://cran.r-project.org",
     "@type": "Organization",
@@ -316,6 +316,18 @@
         "url": "https://cran.r-project.org"
       },
       "sameAs": "https://CRAN.R-project.org/package=spelling"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "identifier": "covr",
+      "name": "covr",
+      "provider": {
+        "@id": "https://cran.r-project.org",
+        "@type": "Organization",
+        "name": "Comprehensive R Archive Network (CRAN)",
+        "url": "https://cran.r-project.org"
+      },
+      "sameAs": "https://CRAN.R-project.org/package=covr"
     }
   ],
   "softwareRequirements": {
@@ -352,7 +364,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "557.561KB",
+  "fileSize": "561.596KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
@@ -366,13 +378,18 @@
         }
       ],
       "name": "tsbox: Class-Agnostic Time Series in in {R}",
-      "url": "https://docs.ropensci.org/tsbox",
+      "url": "https://docs.ropensci.org/tsbox/",
       "description": "{R package}"
     }
   ],
-  "releaseNotes": "https://github.com/ropensci/tsbox/blob/master/NEWS.md",
+  "releaseNotes": "https://github.com/ropensci/tsbox/blob/main/NEWS.md",
   "readme": "https://github.com/ropensci/tsbox/blob/main/README.md",
-  "contIntegration": "https://github.com/ropensci/tsbox/actions",
+  "contIntegration": ["https://app.codecov.io/gh/ropensci/tsbox?branch=main", "https://github.com/ropensci/tsbox/actions/workflows/R-CMD-check.yaml"],
   "developmentStatus": "https://www.repostatus.org/#active",
+  "review": {
+    "@type": "Review",
+    "url": "https://github.com/ropensci/software-review/issues/464",
+    "provider": "https://ropensci.org"
+  },
   "keywords": ["r", "time-series", "graphics"]
 }
