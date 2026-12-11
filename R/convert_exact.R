@@ -26,10 +26,11 @@ seconds_in_year <- function(year, tz) {
 #' @srrstats {G2.4c} *explicit conversion to character via `as.character()` (and not `paste` or `paste0`)*
 #' @noRd
 seconds_at_start_of_year <- function(year, tz) {
-  diff(c(
-    as.numeric(as.POSIXct("1970-01-01", tz = tz)),
-    as.numeric(as.POSIXct(paste0(as.character(year), "-01-01"), tz = tz))
-  ))
+  # seconds since the epoch (UTC) of the local start of the year. Must not be
+  # measured relative to local 1970-01-01, or the round trip
+  # dectime <-> POSIXct breaks near the turn of the year in non-UTC time zones
+  # (e.g. off by 118 seconds in Pacific/Auckland)
+  as.numeric(as.POSIXct(paste0(as.character(year), "-01-01"), tz = tz))
 }
 
 
@@ -58,10 +59,12 @@ dectime_to_POSIXct <- function(x) {
 #' POSIXct_to_dectime(Sys.time())
 #' @noRd
 POSIXct_to_dectime <- function(x) {
-  tz <- attributes(x)$tzone
-  if (is.null(tz)) tz <- ""
+  # use the session time zone, as dectime_to_POSIXct() does. Otherwise the
+  # round trip shifts the instant if x carries a different time zone (e.g.
+  # UTC for data that started as Date, #228)
+  tz <- ""
   stopifnot(length(x) == 1L)
-  year <- as.POSIXlt(x)$year + 1900L
+  year <- as.POSIXlt(x, tz = tz)$year + 1900L
   intra <- (as.numeric(x) -
     seconds_at_start_of_year(year, tz)) /
     seconds_in_year(year, tz)
