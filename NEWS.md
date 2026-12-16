@@ -1,3 +1,9 @@
+# tsbox (development version)
+
+- `ts_chain()` preserves the original observations when extending a series
+  backwards, including when the extension is missing at the first shared date
+  ([@akzarma](https://github.com/akzarma), [#209](https://github.com/ropensci/tsbox/issues/209)).
+
 # tsbox 0.4.3
 
 ## Bug fixes
