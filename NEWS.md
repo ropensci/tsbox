@@ -2,6 +2,8 @@
 
 ## Bug fixes
 
+- Keep numeric observations separate from the time column when copying time
+  series attributes, including with renamed columns. (@akzarma, #237)
 - Fix conversion of high frequency series in time zones far from UTC: the
   round trip between decimal time and POSIXct could be off by up to two
   minutes near the turn of the year (e.g. in Pacific/Auckland). This made

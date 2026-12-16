@@ -187,7 +187,8 @@ copy_class <- function(x, template,
 
   # data frames may keep mode, names or time stamps
   if (inherits(ans, "data.frame") && inherits(template, "data.frame")) {
-    tn <- guess_time(ans)
+    vn <- guess_value(ans)
+    tn <- guess_time(ans, value.name = vn)
     if (preserve.mode) {
       if (
         (class(ans[[tn]])[1] == "Date") &&
@@ -202,7 +203,6 @@ copy_class <- function(x, template,
     }
 
     if (preserve.attr) {
-      vn <- guess_value(ans)
       attributes(ans[[vn]]) <- attributes(template[[vn]])
     }
 
