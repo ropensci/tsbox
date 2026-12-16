@@ -84,7 +84,7 @@ chain_two <- function(a, b) {
     retro.b <- b[1:where.in.b]
     retro.b[[cname2$value]] <- retro.b[[cname2$value]] /
       retro.b[[cname2$value]][nrow(retro.b)] * anchor.a
-    a <- ts_bind(a[-1], retro.b)
+    a <- ts_bind(a, retro.b[-nrow(retro.b)])
   }
 
   a
